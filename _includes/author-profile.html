@@ -18,7 +18,7 @@
   {% endif %}
 
   <div class="author__content">
-    <h3 class="author__name">{{ author.name }}</h3>
+    <p class="author__name">{{ author.name }}</p>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
   </div>
@@ -180,7 +180,7 @@
   {% endcapture %}
   {% if author_links contains '<li' %}
   <div class="author__urls-wrapper">
-    <button class="btn btn--inverse" type="button">Profile links</button>
+    <button class="btn btn--inverse" type="button" aria-controls="author-profile-links" aria-expanded="false">Profile links</button>
     <ul id="author-profile-links" class="author__urls social-icons">{{ author_links }}</ul>
   </div>
   {% endif %}

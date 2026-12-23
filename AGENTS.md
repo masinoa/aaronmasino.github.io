@@ -37,7 +37,7 @@ Do not commit, push, merge, publish, change DNS, configure remote repository set
 - Distinguish public facts from proposed wording, ongoing work and future interests. Flag uncertain metadata in the review report instead of making guesses.
 - Preserve the owner's intended meaning, voice and approved terminology when editing. Do not substantially rewrite unrelated content.
 - Prefer short, accessible explanations of research themes, with links to papers or laboratory resources for detail.
-- Maintain publication entries using the existing collection schema and stable identifiers where available. Verify title, author order, year, venue, DOI and publication status; distinguish preprints from peer-reviewed versions. Check for duplicates and do not overwrite curated fields unnecessarily.
+- Maintain the comprehensive publication record in the HTML CV bibliography and its public PDF counterpart. Keep `/cv/#bibliography` stable. Verify title, author order, year, venue, DOI and publication status; distinguish preprints from peer-reviewed versions. Check for duplicates and preserve curated citation details. Leave the Academic Pages publication collection unused.
 - Add CV files and images only when authorized for public use. Use descriptive filenames, meaningful alt text, reasonable file sizes and verified links. Do not publish copyrighted full-text articles without permission.
 - Do not add placeholder biographies, fake links, sample publications, or unfinished pages to a public build. Missing content should remain in local drafts or be reported outside public content.
 

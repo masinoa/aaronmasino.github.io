@@ -2,6 +2,7 @@
 layout: single
 permalink: /
 title: "Aaron J. Masino, PhD"
+description: "Aaron Masino is a Clemson University computer science professor researching knowledge-informed AI for scientific discovery and decision-making."
 author_profile: true
 redirect_from:
   - /about/

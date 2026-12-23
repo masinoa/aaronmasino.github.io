@@ -103,8 +103,8 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Approved social preview image in /images/
-og_description           :  # Social media default site image description
+og_image                 : masino-headshot.jpg
+og_image_alt             : "Portrait of Aaron Masino"
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -148,15 +148,14 @@ exclude:
   - node_modules
   - package.json*
   - Rakefile
-  - README
+  - README.md
   - tmp
   - vendor
   # Planning, maintenance, and upstream tooling
   - AGENTS.md
   - SITE_PLAN.md
-  - HOMEPAGE_HANDOFF.md
-  - RESEARCH_HANDOFF.md
-  - LEADERSHIP_HANDOFF.md
+  - "*_HANDOFF.md"
+  - _drafts/
   - docker-compose.yaml
   - markdown_generator/
   - scripts/
@@ -164,7 +163,7 @@ exclude:
   - talkmap.ipynb
   - talkmap.py
   - talkmap_out.ipynb
-  # Upstream demo pages and records
+  # Upstream demo pages and unused content collections
   - _pages/archive-layout-with-content.md
   - _pages/category-archive.html
   - _pages/collection-archive.html
@@ -177,17 +176,11 @@ exclude:
   - _pages/talks.html
   - _pages/terms.md
   - _pages/year-archive.html
-  - _portfolio/portfolio-1.md
-  - _portfolio/portfolio-2.html
-  - _posts/*-blog-post-*.md
-  - _posts/2199-01-01-future-post.md
-  - _publications/*-paper-title-number-*.md
-  - _talks/2012-03-01-talk-1.md
-  - _talks/2013-03-01-tutorial-1.md
-  - _talks/2014-02-01-talk-2.md
-  - _talks/2014-03-01-talk-3.md
-  - _teaching/2014-spring-teaching-1.md
-  - _teaching/2015-spring-teaching-2.md
+  - _portfolio/
+  - _posts/
+  - _publications/
+  - _talks/
+  - _teaching/
   # Demo assets. Approved assets can still be added to files/ and images/.
   - files/bibtex1.bib
   - files/paper[123].pdf
@@ -228,19 +221,20 @@ kramdown:
   enable_coderay: false
 
 
-# These settings control the types of collections used by the template
+# Retain template collection definitions without generating collection pages.
+# The HTML CV is the site's comprehensive publication record.
 collections:
   teaching:
-    output: true
+    output: false
     permalink: /:collection/:path/
   publications:
-    output: true
+    output: false
     permalink: /:collection/:path/
   portfolio:
-    output: true
+    output: false
     permalink: /:collection/:path/
   talks:
-    output: true
+    output: false
     permalink: /:collection/:path/
 
 

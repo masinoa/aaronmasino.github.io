@@ -1,6 +1,6 @@
 # Personal Professional Website — Site Plan
 
-Status: Homepage positioning and tagline approved; later-page scope remains proposed
+Status: Homepage, Research, Leadership, Teaching, and CV approved for launch. Phase 4A covers final integration and deployment preparation.
 
 ## 1. Purpose
 
@@ -26,18 +26,17 @@ Leadership content should emphasize documented contributions to interdisciplinar
 
 ## 4. Information architecture
 
-Use the Academic Pages author sidebar and a compact top navigation. Proposed navigation order: Research, Leadership, Teaching, Publications, CV. The site name links to the homepage. A separate About navigation item is optional if discoverability warrants it.
+Use the Academic Pages author sidebar and a compact top navigation in this order: Research, Leadership, Teaching, CV. The site name links to the homepage.
 
-| Page | Proposed route | Content |
+| Page | Route | Content |
 | --- | --- | --- |
 | Home / About | `/` | Headshot, concise biography, current verified appointments, research overview, selected highlights and links to deeper pages |
 | Research | `/research/` | Research agenda, methodological themes, selected contributions, application areas, laboratory link |
 | Leadership & Initiatives | `/leadership/` | Verified roles, public initiatives, program development and professional service |
 | Teaching | `/teaching/` | Current and selected prior courses, educational philosophy and relevant educational initiatives |
-| Publications | `/publications/` | Curated scholarly bibliography, citation metadata, DOI or publisher links where available |
-| CV | `/cv/` | Readable HTML version of the public CV with a direct PDF download; review both versions when updating the CV |
+| CV | `/cv/` | HTML version of the public CV and direct PDF download. The comprehensive publication record is at `/cv/#bibliography`. |
 
-Routes are proposals; inspect existing template routes before implementation and preserve compatible conventions. Talks, news, and professional perspectives may be added later only if useful and sustainable. Do not expose empty archives or placeholder navigation at launch.
+Research presents representative scholarly contributions and links to the CV bibliography. The standalone Publications archive is retired. Talks, news, and professional perspectives may be added later if useful and sustainable.
 
 ### Sidebar
 
@@ -68,14 +67,13 @@ Prioritize legibility, accessible contrast, keyboard navigation, meaningful link
 ## 7. Technical architecture and maintenance
 
 - Use the existing Academic Pages Jekyll repository, GitHub Pages hosting and its verified deployment workflow.
-- Canonical production URL: `https://aaronmasino.com`; proposed `www` redirect to apex. Verify domain ownership, DNS and HTTPS before launch.
+- The canonical production URL is `https://aaronmasino.com` with a redirect from `www`. The repository is the GitHub Pages project site `masinoa/aaronmasino.github.io`. See README.md for the Actions publishing source, domain verification, DNS, and HTTPS setup.
 - Use Markdown and YAML for routine content; follow the template's actual collection and front matter conventions.
 - Keep theme customizations minimal and documented. Avoid unnecessary dependencies, server-side services and a CMS.
-- Use the working project Ruby/Bundler environment; document exact versions and commands after repository inspection.
-- Local preview: `bundle exec jekyll serve --livereload` (subject to repository verification). Validate production builds separately.
+- Use the project Ruby version and the local preview and production build procedures in README.md.
 - Use Codex desktop for larger implementation work and Codex in VS Code for routine editing. Both follow `AGENTS.md`.
 - Keep public-safe planning and maintenance documents in source control but exclude them from the generated website. A public repository is not private storage.
-- Maintain publications as reviewable structured records. An optional future BibTeX/ORCID import utility must preserve curated fields, deduplicate entries and support review before writing or publishing. No live bibliographic API dependency is required.
+- Maintain the comprehensive bibliography through the public CV. Update the HTML bibliography and PDF together. Keep the Academic Pages publication collection definition for compatibility with the theme, with its records excluded and output disabled.
 - Use descriptive page titles, sensible metadata, canonical URLs and existing sitemap support if available. No analytics or tracking by default.
 
 ## 8. Implementation roadmap
@@ -84,18 +82,17 @@ Prioritize legibility, accessible contrast, keyboard navigation, meaningful link
 | --- | --- | --- |
 | 1. Baseline | Inspect repository, Ruby environment, template structure and deployment configuration | Existing site builds locally; actual versions, routes, workflows and any baseline warnings documented |
 | 2. Structure and design | Configure sidebar, navigation, page shells and minimal styling | Owner approves navigation and representative desktop/mobile layouts; no broken navigation |
-| 3. Content | Draft biography, research, leadership, teaching, publications and CV | Owner approves public claims and assets; placeholders removed; all public pages meaningful |
+| 3. Content | Develop biography, research, leadership, teaching and CV, including the bibliography | Owner approves public claims and assets; placeholders removed; all public pages meaningful |
 | 4. Launch | Validate build, links, accessibility, deployment and custom domain | Production build succeeds; deployment verified; canonical domain and HTTPS work; no confidential or template content exposed |
-| 5. Maintenance | Document update procedures and consider optional import tooling | README enables routine updates without theme changes; no unnecessary automation introduced |
+| 5. Maintenance | Document content and CV updates, validation, deployment and rollback | README enables routine updates without theme changes |
 
 Each phase should have an inspectable diff and validation report. Owner approval is required before public deployment or materially changing the agreed architecture.
 
 ## 9. Owner-provided inputs and decisions
 
 - Approved professional name, appointments, institution, headshot, email, public CV, laboratory and professional profile URLs are available for the homepage and sidebar.
-- A publication source (e.g., BibTeX export or curated bibliography) remains to be approved for the Publications page.
-- Homepage narrative, tone, tagline, navigation labels and selected highlights are approved. Detailed Research, Leadership and Teaching page content remains to be developed and reviewed.
-- The CV page is approved for an HTML version of the public CV alongside a direct PDF download.
+- Homepage narrative, tone, tagline and selected highlights are approved. The Research, Leadership and Teaching pages are approved.
+- The HTML CV and PDF are approved. The owner designated the CV as the comprehensive publication record and retired the standalone Publications page.
 - The existing Phase 2 visual design remains in use; any later visual accent changes require review.
 - Domain registrar/DNS access and GitHub Pages deployment settings, when ready to launch.
 

@@ -142,14 +142,10 @@ $(document).ready(function () {
     const link = heading.firstElementChild;
     if (link && link.matches("a[href^='#']:empty") && link.getAttribute("href") === "#" + heading.id) {
       link.classList.add("heading-permalink");
-      link.setAttribute("aria-label", "Permalink");
+      link.setAttribute("aria-label", "Permalink to " + heading.textContent.trim());
       heading.appendChild(link);
     }
   });
-
-  // SCSS SETTINGS - These should be the same as the settings in the relevant files
-  const scssLarge = 925;          // pixels, from /_sass/_themes.scss
-  const scssMastheadHeight = 70;  // pixels, from the current theme (e.g., /_sass/theme/_default.scss)
 
   // If the user hasn't chosen a theme, follow the OS preference
   setTheme();
@@ -163,32 +159,16 @@ $(document).ready(function () {
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
 
-  // Enable the sticky footer
-  var bumpIt = function () {
-    $("body").css("padding-bottom", "0");
-    $("body").css("margin-bottom", $(".page__footer").outerHeight(true));
-  }
-  $(window).resize(function () {
-    didResize = true;
-  });
-  setInterval(function () {
-    if (didResize) {
-      didResize = false;
-      bumpIt();
-    }}, 250);
-  var didResize = false;
-  bumpIt();
-
   // Follow menu drop down
-  $(".author__urls-wrapper button").on("click", function () {
-    $(".author__urls").fadeToggle("fast", function () { });
-    $(".author__urls-wrapper button").toggleClass("open");
+  const profileToggle = $(".author__urls-wrapper button");
+  profileToggle.on("click", function () {
+    const expanded = profileToggle.attr("aria-expanded") === "true";
+    profileToggle.attr("aria-expanded", String(!expanded));
   });
 
-  // Restore the follow menu if toggled on a window resize
-  jQuery(window).on('resize', function () {
-    if ($('.author__urls.social-icons').css('display') == 'none' && $(window).width() >= scssLarge) {
-      $(".author__urls").css('display', 'block')
+  $(".author__urls-wrapper").on("keydown", function (event) {
+    if (event.key === "Escape" && profileToggle.is(":visible") && profileToggle.attr("aria-expanded") === "true") {
+      profileToggle.trigger("click").trigger("focus");
     }
   });
 

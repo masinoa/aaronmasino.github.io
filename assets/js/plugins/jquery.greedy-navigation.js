@@ -85,4 +85,10 @@ $btn.on('click', function () {
   $(this).attr('aria-expanded', String(!$hlinks.hasClass('hidden')));
 });
 
+$nav.on('keydown', function (event) {
+  if (event.key === 'Escape' && $btn.attr('aria-expanded') === 'true') {
+    $btn.trigger('click').trigger('focus');
+  }
+});
+
 updateNav();

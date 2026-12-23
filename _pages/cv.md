@@ -1,6 +1,7 @@
 ---
 layout: single
-title: ""
+title: "Curriculum Vitae"
+description: "Aaron Masino’s curriculum vitae, with appointments, teaching, professional service, a bibliography, and a downloadable PDF."
 permalink: /cv/
 author_profile: true
 redirect_from:
@@ -281,6 +282,7 @@ Clemson, SC 29634<br>
 - **Program Committee** — 2007 (Apr)<br>Atmospheric Propagation IV<br>International Society for Optics and Photonics Meeting<br>Orlando, FL
 
 ## Bibliography
+{: #bibliography tabindex="-1"}
 
 ### Research publications, peer reviewed (\* indicates first author, \*\* indicates senior author)
 

@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Research"
+description: "Research on knowledge-informed representation learning, inference under incomplete information, and sequential decision-making for scientific discovery."
 permalink: /research/
 author_profile: true
 ---
@@ -94,5 +95,4 @@ I welcome opportunities to collaborate with researchers interested in integratin
 
 For information about ongoing research projects, research group members, and laboratory resources, please visit the [Masino Lab](https://masinolab.com).
 
-{% assign publications_page = site.pages | where: 'url', '/publications/' | first %}
-My scholarly contributions are available through {% if publications_page %}my [publications page]({{ publications_page.url | relative_url }}), {% endif %}[Google Scholar](https://scholar.google.com/citations?user=9nQmHUIAAAAJ&hl=en), and [ORCID](https://orcid.org/0000-0002-2684-0548).
+My scholarly contributions are available through the [bibliography in my CV]({{ "/cv/" | relative_url }}#bibliography), [Google Scholar](https://scholar.google.com/citations?user=9nQmHUIAAAAJ&hl=en), and [ORCID](https://orcid.org/0000-0002-2684-0548).

@@ -1,33 +1,55 @@
 # Aaron Masino’s academic website
 
-This site uses the Academic Pages Jekyll template, a fork of Minimal Mistakes released under the MIT License. See [LICENSE](LICENSE) for attribution and [SITE_PLAN.md](SITE_PLAN.md) for the site plan.
+This is the source for [aaronmasino.com](https://aaronmasino.com), built with Academic Pages and Jekyll. See [LICENSE](LICENSE), [SITE_PLAN.md](SITE_PLAN.md), and [AGENTS.md](AGENTS.md).
 
 ## Local preview
 
-The working local environment uses rbenv with Ruby **3.4.13**, Bundler **4.1.3**, Jekyll **4.4.1**, and Node **22.17.0**. The Ruby version is recorded in `.ruby-version`. With the project dependencies available, run these commands from the repository root.
+Use Ruby 3.4.13 (from `.ruby-version`), Bundler 4.1.3, and Node 22.17.0 to match the deployment workflow. The verified local Jekyll version is 4.4.1. From the repository root, run `bundle install` and `npm install` when setting up the project or when dependencies change. The repository intentionally ignores the locally generated lockfiles.
 
 ```bash
 bundle check
 npm run build:js
-bundle exec jekyll serve --livereload --unpublished
+bundle exec jekyll serve --livereload
 ```
 
-Open `http://localhost:4000/`. With no local dependencies yet, use `bundle install` for Ruby gems and `npm install` for the existing JavaScript dependencies before running the commands above. The JavaScript build writes the ignored `assets/js/main.min.js` used by the responsive navigation and theme toggle. Restart Jekyll after changes to `_config.yml`.
+Open `http://localhost:4000/`. Add `--unpublished` to preview a page with `published: false`. Restart Jekyll after changing `_config.yml`. Re-run `npm run build:js` after changing JavaScript. The generated bundle is ignored by Git.
 
-## Editing content
+## Edit content
 
-- Edit the site identity and author profile in `_config.yml`, the homepage copy and Markdown highlights in `_pages/about.md`, and the masthead order in `_data/navigation.yml`.
-- Edit page content in `_pages/`. Keep `published: false` while a page is under review. `--unpublished` shows those pages locally. Removing the flag includes the approved page and its configured navigation link in a normal build.
-- Add approved publication and course records to `_publications/` and `_teaching/`. Use descriptive filenames and check title, date, venue, and link metadata. The exclusions in `_config.yml` keep the upstream samples out of the build.
-- Store approved images in `images/` and downloadable files such as the public CV in `files/`. The homepage and published `_pages/cv.md` both link directly to `files/Masino-CV-2026.pdf`. The CV page contains a readable HTML transcription; update it alongside the PDF when the CV changes. Keep the author headshot filename in `author.avatar`.
+- Edit the homepage in `_pages/about.md`, including its **Selected highlights** list. The website title links home. The primary navigation is Research, Leadership, Teaching, and CV, in that order in `_data/navigation.yml`.
+- Edit Research, Leadership, and Teaching in their respective Markdown files under `_pages/`. Keep existing permalinks, check each page’s front matter description after substantive edits, and use `relative_url` for internal content links.
+- Update `_pages/cv.md` and the public PDF in `files/` together. Preserve `/cv/#bibliography` as the link to the comprehensive publication record. Keep citations in both CV formats and representative contributions on Research. The standalone Publications page is retired and the retained Academic Pages collections are excluded from builds. If the PDF filename changes, update the links on Home and CV and check that the old file can be removed from the current checkout.
+- Edit sidebar identity, appointment, affiliation, links, and avatar in the `author` section of `_config.yml`. Keep approved images in `images/` and use descriptive alternative text. If replacing the headshot, check the social preview image settings in the same configuration.
+- Keep handoffs, unpublished materials, and local validation files out of the public repository. Jekyll exclusions affect the site artifact only. Any source or history pushed to GitHub is publicly accessible.
 
-## Production build and deployment
+## Validate a production build
 
 ```bash
 npm run build:js
-JEKYLL_ENV=production bundle exec jekyll build
+JEKYLL_ENV=production bundle exec jekyll build --baseurl ""
+git diff --check
+git status --short
 ```
 
-Inspect the generated `_site/` for correct links, canonical URLs, and sitemap entries. Review the build without `--unpublished` to confirm that draft pages and planning files are absent.
+Inspect `_site/` after the build. Open Home, Research, Leadership, Teaching, CV, Sitemap, and the 404 page. Test the navigation, bibliography link, CV download, headshot, and both framework figures. Check representative desktop, tablet, and narrow mobile layouts in both themes, including keyboard focus and menus. Check changed external links, page metadata, and that `robots.txt` points to the XML sitemap on the canonical domain. Review the artifact for draft, template, and internal files, and review the Git diff and staged paths for public disclosure separately.
 
-The GitHub Actions workflow in `.github/workflows/jekyll.yml` builds and deploys on pushes to `master` or on manual dispatch. It currently specifies Ruby 3.1 and Node 24. CI compatibility with the working local Ruby setup still needs verification before launch. Deployment requires owner approval.
+## Publish an approved update
+
+1. Confirm [repository Pages settings](https://github.com/masinoa/aaronmasino.github.io/settings/pages) use **GitHub Actions** as the source and `aaronmasino.com` as the custom domain. The `github-pages` deployment environment must permit `master`. Finish the domain setup below for the first launch.
+2. Review the worktree, stage the approved paths explicitly with `git add` (use `git add -u` with explicit paths for approved deletions), and inspect `git diff --cached`. After owner approval to publish, commit on `master` and run `git push origin master`. Include any new approved pages or assets in the commit.
+3. Monitor [the Pages workflow](https://github.com/masinoa/aaronmasino.github.io/actions/workflows/jekyll.yml) through the deploy job. `.github/workflows/jekyll.yml` runs on pushes to `master` or can be dispatched from Actions. On Ubuntu 24.04 it builds JavaScript with `npm run build:js`, runs Jekyll with `JEKYLL_ENV=production` and the Pages-provided base path, uploads `_site`, then deploys through the `github-pages` environment. The workflow uses `contents: read`, `pages: write`, and `id-token: write`.
+4. After deployment, verify HTTPS, the apex and `www` redirect, a missing route, the sitemap, the CV download, and a direct load of `/cv/#bibliography`.
+
+This public repository is `masinoa/aaronmasino.github.io`, with SSH remote `git@github.com:masinoa/aaronmasino.github.io.git`. It is a project site. Its default GitHub Pages URL is `https://masinoa.github.io/aaronmasino.github.io/`. For the custom domain, `_config.yml` uses `url: https://aaronmasino.com` and an empty `baseurl`. Configure GitHub Pages to return an empty base path for production.
+
+### Custom domain
+
+Verify `aaronmasino.com` using the TXT record GitHub supplies in the `masinoa` account’s Pages settings. Set the custom domain on this repository before directing its web DNS to GitHub Pages. For the apex, use GitHub’s four IPv4 `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) or a supported apex alias to `masinoa.github.io`. For IPv6, use GitHub's published `AAAA` records if desired. Point `www` with a `CNAME` to `masinoa.github.io`. Keep existing mail and verification records. Enable **Enforce HTTPS** once GitHub provisions the certificate. GitHub Actions publishing uses the Pages setting for the custom domain. [GitHub domain setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+
+### Troubleshoot or roll back
+
+- **Configure GitHub Pages fails** — Check that Pages is enabled with GitHub Actions as the source and that the workflow can read the Pages configuration.
+- **Dependency or build failure** — Read the first failing step in Actions. Check Ruby, Bundler, and Node against the versions above, rerun the production build locally, and compare the resolved dependencies. The lockfiles are local, so CI can resolve newer compatible versions.
+- **HTML loads but assets return 404** — Check the uploaded `_site` artifact, Pages-provided base path, custom domain, and output paths. For deploy permission errors, verify the environment permits `master` and the token has Pages and OIDC permissions.
+- **Custom domain or HTTPS fails** — Check Pages domain verification, apex and `www` DNS, and certificate status. Allow time for DNS propagation and certificate issuance.
+- **An approved update needs to be undone** — Identify the last successful deployment in Actions. Revert the faulty commit on `master` with `git revert <commit>`, run the production checks, then push the approved revert and monitor the redeployment. For a DNS cutover rollback, restore the previous web DNS and hosting settings with owner approval.

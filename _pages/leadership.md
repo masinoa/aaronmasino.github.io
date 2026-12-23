@@ -1,6 +1,7 @@
 ---
 layout: single
 title: "Leadership"
+description: "Aaron Masino’s work building interdisciplinary research and educational capabilities in artificial intelligence."
 permalink: /leadership/
 author_profile: true
 ---

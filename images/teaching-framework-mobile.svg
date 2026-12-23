@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 905" width="440" height="905" role="img" aria-labelledby="title description">
+  <title id="title">Modernizing computer science education for the AI era</title>
+  <desc id="description">Three complementary areas of educational modernization contribute to AI-enabled professional competence: curriculum asks what students should learn, pedagogy asks how AI can support learning, and assessment asks how educators establish competence. The intended outcomes are technical expertise, AI literacy, critical judgment, intellectual independence, and responsible practice.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #202B3C; }
+    .heading { font-weight: 700; }
+    .detail { fill: #46556A; }
+    .purple { fill: #514074; }
+    .question { fill: #514074; font-weight: 600; }
+  </style>
+  <rect x="0.75" y="0.75" width="438.5" height="903.5" rx="12" fill="#FFFFFF" stroke="#D6DEE7" stroke-width="1.5"/>
+  <text x="220" y="42" text-anchor="middle" font-size="27" class="heading purple">Modernizing computer science</text>
+  <text x="220" y="76" text-anchor="middle" font-size="27" class="heading purple">education for the AI era</text>
+  <rect x="22" y="110" width="368" height="150" rx="10" fill="#F7F5FA" stroke="#9183AC" stroke-width="1.6"/>
+  <text x="206" y="145" text-anchor="middle" font-size="26" class="heading purple">Curriculum</text>
+  <text x="206" y="178" text-anchor="middle" font-size="20" class="question">What should students learn?</text>
+  <path d="M48 192 H364" stroke="#D3CBE0" stroke-width="1.1"/>
+  <text x="206" y="219" text-anchor="middle" font-size="20" class="detail">Foundational CS knowledge</text>
+  <text x="206" y="244" text-anchor="middle" font-size="20" class="detail">Effective, responsible AI use</text>
+  <rect x="22" y="285" width="368" height="150" rx="10" fill="#F7F5FA" stroke="#9183AC" stroke-width="1.6"/>
+  <text x="206" y="320" text-anchor="middle" font-size="26" class="heading purple">Pedagogy</text>
+  <text x="206" y="353" text-anchor="middle" font-size="20" class="question">How can AI support learning?</text>
+  <path d="M48 367 H364" stroke="#D3CBE0" stroke-width="1.1"/>
+  <text x="206" y="394" text-anchor="middle" font-size="20" class="detail">Interactive learning</text>
+  <text x="206" y="419" text-anchor="middle" font-size="20" class="detail">Feedback and scaffolding</text>
+  <rect x="22" y="460" width="368" height="150" rx="10" fill="#F7F5FA" stroke="#9183AC" stroke-width="1.6"/>
+  <text x="206" y="495" text-anchor="middle" font-size="26" class="heading purple">Assessment</text>
+  <text x="206" y="528" text-anchor="middle" font-size="20" class="question">How do we establish competence?</text>
+  <path d="M48 542 H364" stroke="#D3CBE0" stroke-width="1.1"/>
+  <text x="206" y="569" text-anchor="middle" font-size="20" class="detail">Reasoning and understanding</text>
+  <text x="206" y="594" text-anchor="middle" font-size="20" class="detail">Verification and ownership</text>
+  <path d="M390 185 H414 V644 H220 V663 M390 360 H414 M390 535 H414" fill="none" stroke="#5A687B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="220,673 213,662 227,662" fill="#5A687B"/>
+  <rect x="22" y="673" width="396" height="207" rx="11" fill="#EEF3F7" stroke="#8392A5" stroke-width="1.6"/>
+  <text x="220" y="709" text-anchor="middle" font-size="26" class="heading">AI-enabled professional</text>
+  <text x="220" y="740" text-anchor="middle" font-size="26" class="heading">competence</text>
+  <text x="220" y="779" text-anchor="middle" font-size="21" class="detail">Technical expertise · AI literacy</text>
+  <text x="220" y="807" text-anchor="middle" font-size="21" class="detail">Critical judgment</text>
+  <text x="220" y="835" text-anchor="middle" font-size="21" class="detail">Intellectual independence</text>
+  <text x="220" y="863" text-anchor="middle" font-size="21" class="detail">Responsible practice</text>
+</svg>
