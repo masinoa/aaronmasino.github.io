@@ -16,10 +16,10 @@ Open `http://localhost:4000/`. With no local dependencies yet, use `bundle insta
 
 ## Editing content
 
-- Edit the site identity and author profile in `_config.yml`, and the masthead order in `_data/navigation.yml`.
+- Edit the site identity and author profile in `_config.yml`, the homepage copy and Markdown highlights in `_pages/about.md`, and the masthead order in `_data/navigation.yml`.
 - Edit page content in `_pages/`. Keep `published: false` while a page is under review. `--unpublished` shows those pages locally. Removing the flag includes the approved page and its configured navigation link in a normal build.
 - Add approved publication and course records to `_publications/` and `_teaching/`. Use descriptive filenames and check title, date, venue, and link metadata. The exclusions in `_config.yml` keep the upstream samples out of the build.
-- Store approved images in `images/` and downloadable files such as the public CV in `files/`. Use a descriptive link on the CV page and set `author.avatar` to the approved headshot filename when available.
+- Store approved images in `images/` and downloadable files such as the public CV in `files/`. The homepage and published `_pages/cv.md` both link directly to `files/Masino-CV-2026.pdf`. The CV page contains a readable HTML transcription; update it alongside the PDF when the CV changes. Keep the author headshot filename in `author.avatar`.
 
 ## Production build and deployment
 

@@ -240,6 +240,9 @@
 
   button {
     margin-bottom: 0;
+    color: var(--global-text-color) !important;
+    background-color: var(--global-bg-color);
+    border-color: var(--global-text-color) !important;
 
     @include breakpoint($large) {
       display: none;

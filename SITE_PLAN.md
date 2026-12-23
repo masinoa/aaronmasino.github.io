@@ -1,6 +1,6 @@
 # Personal Professional Website — Site Plan
 
-Status: Initial proposal for owner review
+Status: Homepage positioning and tagline approved; later-page scope remains proposed
 
 ## 1. Purpose
 
@@ -10,7 +10,7 @@ The site should establish credibility, explain research interests and contributi
 
 ## 2. Professional positioning
 
-Research is the primary identity, complemented by academic leadership and education. The working research framing is **knowledge-informed representation, inference, and sequential decision-making under incomplete biomedical information with AI**. This is a proposed editorial direction, not an approved public biography. Explain methodological interests in accessible language and distinguish them from application domains, including biomedical informatics and rare disease research where appropriate.
+Research is the primary identity, complemented by academic leadership and education. The approved research tagline is **Knowledge-informed AI for scientific discovery and decision-making**. The website should position Aaron Masino as an AI researcher whose methodological interests center on knowledge-informed representation, inference, and sequential decision-making for scientific discovery and decision support. Biomedicine is his principal application domain and an established area of expertise, but should not be presented as defining the boundaries of his methodological research interests. Explain methodological interests in accessible language and distinguish them from application domains, including biomedical informatics and rare disease research where appropriate. Do not imply a demonstrated research record in other scientific domains merely because the methods may generalize.
 
 Leadership content should emphasize documented contributions to interdisciplinary AI initiatives, program building, and collaboration. Education should emphasize teaching, mentorship, and AI/data science educational innovation. Avoid aspirational titles, unverified roles, or claims about institutional activities that are not approved for public release.
 
@@ -35,7 +35,7 @@ Use the Academic Pages author sidebar and a compact top navigation. Proposed nav
 | Leadership & Initiatives | `/leadership/` | Verified roles, public initiatives, program development and professional service |
 | Teaching | `/teaching/` | Current and selected prior courses, educational philosophy and relevant educational initiatives |
 | Publications | `/publications/` | Curated scholarly bibliography, citation metadata, DOI or publisher links where available |
-| CV | `/cv/` | Downloadable current CV and optionally a concise HTML summary; avoid maintaining a second full CV manually |
+| CV | `/cv/` | Readable HTML version of the public CV with a direct PDF download; review both versions when updating the CV |
 
 Routes are proposals; inspect existing template routes before implementation and preserve compatible conventions. Talks, news, and professional perspectives may be added later only if useful and sustainable. Do not expose empty archives or placeholder navigation at launch.
 
@@ -53,6 +53,7 @@ The personal site owns biography, research agenda, individual contributions, lea
 - Lead with substantive research questions and contributions rather than lists of technologies or generic AI claims.
 - Write for technically informed readers without assuming specialist biomedical knowledge.
 - Distinguish completed work, ongoing public work, and future research interests.
+- Distinguish established contributions from future research goals, including the longer-term direction described on the approved homepage.
 - Verify all appointments, titles, publication metadata, dates, affiliations, links and accomplishments with the owner or authoritative sources.
 - Never publish private career planning, unpublished proposals, student information, confidential collaborations, or internal institutional deliberations without explicit approval.
 - Avoid duplicating full CV details across multiple pages; link to canonical records.
@@ -91,11 +92,11 @@ Each phase should have an inspectable diff and validation report. Owner approval
 
 ## 9. Owner-provided inputs and decisions
 
-- Approved professional name, titles, affiliations, headshot and contact details.
-- Current CV and approved publication source (e.g., BibTeX export or curated bibliography).
-- Verified professional profile URLs and laboratory URL.
-- Approved descriptions of research, leadership roles and teaching activities.
-- Final navigation labels, homepage tone, visual accent and whether to include selected highlights.
+- Approved professional name, appointments, institution, headshot, email, public CV, laboratory and professional profile URLs are available for the homepage and sidebar.
+- A publication source (e.g., BibTeX export or curated bibliography) remains to be approved for the Publications page.
+- Homepage narrative, tone, tagline, navigation labels and selected highlights are approved. Detailed Research, Leadership and Teaching page content remains to be developed and reviewed.
+- The CV page is approved for an HTML version of the public CV alongside a direct PDF download.
+- The existing Phase 2 visual design remains in use; any later visual accent changes require review.
 - Domain registrar/DNS access and GitHub Pages deployment settings, when ready to launch.
 
 Do not infer missing facts or use placeholder content on the public site. Draft locally or in an unpublished branch until reviewed.
