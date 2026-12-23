@@ -35,12 +35,12 @@ Inspect `_site/` after the build. Open Home, Research, Leadership, Teaching, CV,
 
 ## Publish an approved update
 
-1. Confirm [repository Pages settings](https://github.com/masinoa/aaronmasino.github.io/settings/pages) use **GitHub Actions** as the source and `aaronmasino.com` as the custom domain. The `github-pages` deployment environment must permit `master`. Finish the domain setup below for the first launch.
+1. Confirm [repository Pages settings](https://github.com/masinoa/aaronmasino.github.io/settings/pages) use **GitHub Actions** as the source. The `github-pages` deployment environment must permit `master`. Verify the GitHub Pages URL before the first custom-domain cutover.
 2. Review the worktree, stage the approved paths explicitly with `git add` (use `git add -u` with explicit paths for approved deletions), and inspect `git diff --cached`. After owner approval to publish, commit on `master` and run `git push origin master`. Include any new approved pages or assets in the commit.
-3. Monitor [the Pages workflow](https://github.com/masinoa/aaronmasino.github.io/actions/workflows/jekyll.yml) through the deploy job. `.github/workflows/jekyll.yml` runs on pushes to `master` or can be dispatched from Actions. On Ubuntu 24.04 it builds JavaScript with `npm run build:js`, runs Jekyll with `JEKYLL_ENV=production` and the Pages-provided base path, uploads `_site`, then deploys through the `github-pages` environment. The workflow uses `contents: read`, `pages: write`, and `id-token: write`.
-4. After deployment, verify HTTPS, the apex and `www` redirect, a missing route, the sitemap, the CV download, and a direct load of `/cv/#bibliography`.
+3. Monitor [the Pages workflow](https://github.com/masinoa/aaronmasino.github.io/actions/workflows/jekyll.yml) through the deploy job. `.github/workflows/jekyll.yml` runs on pushes to `master` or can be dispatched from Actions. On Ubuntu 24.04 it builds JavaScript with `npm run build:js`, runs Jekyll with `JEKYLL_ENV=production` and the Pages-provided origin and base path, uploads `_site`, then deploys through the `github-pages` environment. The workflow uses `contents: read`, `pages: write`, and `id-token: write`.
+4. At the URL reported by the deploy job, verify HTTPS, styling, navigation, a missing route, the sitemap, the CV download, and a direct load of the CV bibliography. After cutover, also verify the `www` redirect to the apex.
 
-This public repository is `masinoa/aaronmasino.github.io`, with SSH remote `git@github.com:masinoa/aaronmasino.github.io.git`. It is a project site. Its default GitHub Pages URL is `https://masinoa.github.io/aaronmasino.github.io/`. For the custom domain, `_config.yml` uses `url: https://aaronmasino.com` and an empty `baseurl`. Configure GitHub Pages to return an empty base path for production.
+This public repository is `masinoa/aaronmasino.github.io`, with SSH remote `git@github.com:masinoa/aaronmasino.github.io.git`. It is a project site. Its default GitHub Pages URL is `https://masinoa.github.io/aaronmasino.github.io/`. Local production builds use `url: https://aaronmasino.com` and an empty `baseurl` from `_config.yml`. Actions builds use the URLs reported by GitHub Pages. Rerun the workflow after the custom domain is active to build for the apex with an empty base path.
 
 ### Custom domain
 
@@ -50,6 +50,6 @@ Verify `aaronmasino.com` using the TXT record GitHub supplies in the `masinoa` a
 
 - **Configure GitHub Pages fails** — Check that Pages is enabled with GitHub Actions as the source and that the workflow can read the Pages configuration.
 - **Dependency or build failure** — Read the first failing step in Actions. Check Ruby, Bundler, and Node against the versions above, rerun the production build locally, and compare the resolved dependencies. The lockfiles are local, so CI can resolve newer compatible versions.
-- **HTML loads but assets return 404** — Check the uploaded `_site` artifact, Pages-provided base path, custom domain, and output paths. For deploy permission errors, verify the environment permits `master` and the token has Pages and OIDC permissions.
+- **HTML loads but assets return 404** — Check that generated stylesheet and navigation URLs use the origin and base path reported by Pages. Check the uploaded `_site` artifact for the requested files. For deploy permission errors, verify the environment permits `master` and the token has Pages and OIDC permissions.
 - **Custom domain or HTTPS fails** — Check Pages domain verification, apex and `www` DNS, and certificate status. Allow time for DNS propagation and certificate issuance.
 - **An approved update needs to be undone** — Identify the last successful deployment in Actions. Revert the faulty commit on `master` with `git revert <commit>`, run the production checks, then push the approved revert and monitor the redeployment. For a DNS cutover rollback, restore the previous web DNS and hosting settings with owner approval.
