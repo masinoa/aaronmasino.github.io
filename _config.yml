@@ -156,6 +156,7 @@ exclude:
   - SITE_PLAN.md
   - HOMEPAGE_HANDOFF.md
   - RESEARCH_HANDOFF.md
+  - LEADERSHIP_HANDOFF.md
   - docker-compose.yaml
   - markdown_generator/
   - scripts/
