@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 670" width="1200" height="670" role="img" aria-labelledby="title description">
+  <title id="title">Knowledge-informed AI for scientific discovery and decision-making</title>
+  <desc id="description">Observational data and structured scientific knowledge jointly inform knowledge-informed AI. Three interconnected capabilities are representation learning, inference and reasoning, and sequential decision-making. Decisions about what evidence to acquire next feed new observations back into the process. Interpretability, uncertainty and reliability are cross-cutting considerations. The framework supports scientific discovery and decision support, including hypotheses, predictions, experiments and decisions.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #202B3C; }
+    .heading { font-weight: 700; }
+    .detail { fill: #46556A; }
+    .purple { fill: #514074; }
+    .feedback { fill: #98501C; font-weight: 600; }
+  </style>
+  <rect x="0.75" y="0.75" width="1198.5" height="668.5" rx="12" fill="#FFFFFF" stroke="#D6DEE7" stroke-width="1.5"/>
+  <!-- Complementary inputs -->
+  <rect x="130" y="59" width="408" height="96" rx="11" fill="#F1F5F8" stroke="#8392A5" stroke-width="1.6"/>
+  <text x="334" y="95" text-anchor="middle" font-size="27" class="heading">Observational data</text>
+  <text x="334" y="127" text-anchor="middle" font-size="20" class="detail">Sparse · heterogeneous · incomplete</text>
+  <rect x="662" y="59" width="408" height="96" rx="11" fill="#F7F5FA" stroke="#9183AC" stroke-width="1.6"/>
+  <text x="866" y="95" text-anchor="middle" font-size="27" class="heading purple">Scientific knowledge</text>
+  <text x="866" y="127" text-anchor="middle" font-size="20" class="detail">Theories · ontologies · networks</text>
+  <path d="M334 155 V173 H866 V155" fill="none" stroke="#5A687B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M600 173 V184" fill="none" stroke="#5A687B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="600,190 594.15,181 605.85,181" fill="#5A687B"/>
+  <!-- Core framework -->
+  <rect x="54" y="190" width="1092" height="298" rx="15" fill="#F7F5FA" stroke="#9183AC" stroke-width="1.8"/>
+  <text x="600" y="228" text-anchor="middle" font-size="31" class="heading purple">Knowledge-informed AI</text>
+  <text x="600" y="254" text-anchor="middle" font-size="21" class="detail">Learning and reasoning under incomplete information</text>
+  <rect x="83" y="274" width="312" height="133" rx="10" fill="#FFFFFF" stroke="#9183AC" stroke-width="1.6"/>
+  <text x="239" y="306" text-anchor="middle" font-size="25" class="heading purple">Representation</text>
+  <text x="239" y="334" text-anchor="middle" font-size="25" class="heading purple">learning</text>
+  <text x="239" y="366" text-anchor="middle" font-size="20" class="detail">What can we learn from</text>
+  <text x="239" y="390" text-anchor="middle" font-size="20" class="detail">data and knowledge?</text>
+  <rect x="444" y="274" width="312" height="133" rx="10" fill="#FFFFFF" stroke="#9183AC" stroke-width="1.6"/>
+  <text x="600" y="306" text-anchor="middle" font-size="25" class="heading purple">Inference and</text>
+  <text x="600" y="334" text-anchor="middle" font-size="25" class="heading purple">reasoning</text>
+  <text x="600" y="366" text-anchor="middle" font-size="20" class="detail">What can we conclude</text>
+  <text x="600" y="390" text-anchor="middle" font-size="20" class="detail">from available evidence?</text>
+  <rect x="805" y="274" width="312" height="133" rx="10" fill="#FFFFFF" stroke="#9183AC" stroke-width="1.6"/>
+  <text x="961" y="306" text-anchor="middle" font-size="25" class="heading purple">Sequential</text>
+  <text x="961" y="334" text-anchor="middle" font-size="25" class="heading purple">decision-making</text>
+  <text x="961" y="366" text-anchor="middle" font-size="20" class="detail">What evidence or action</text>
+  <text x="961" y="390" text-anchor="middle" font-size="20" class="detail">should come next?</text>
+  <path d="M397 341 H434" fill="none" stroke="#5A687B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="443,341 434,335.15 434,346.85" fill="#5A687B"/>
+  <path d="M758 341 H795" fill="none" stroke="#5A687B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="804,341 795,335.15 795,346.85" fill="#5A687B"/>
+  <rect x="83" y="425" width="1034" height="43" rx="9" fill="#EAE6F1" stroke="#C5BBD6" stroke-width="1.0"/>
+  <text x="600" y="453" text-anchor="middle" font-size="21" class="detail">Cross-cutting considerations: interpretability · uncertainty · reliability</text>
+  <!-- Evidence acquisition feedback loop -->
+  <path d="M1117 341 H1171 V35 H334 V50" fill="none" stroke="#98501C" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+  <polygon points="334,59 327.5,49 340.5,49" fill="#98501C"/>
+  <text x="759" y="26" text-anchor="middle" font-size="20" class="feedback">Acquire new evidence</text>
+  <!-- Integrated scientific outcomes -->
+  <path d="M600 488 V534" fill="none" stroke="#5A687B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="600,543 593.5,533 606.5,533" fill="#5A687B"/>
+  <rect x="174" y="543" width="852" height="92" rx="12" fill="#EEF3F7" stroke="#8392A5" stroke-width="1.6"/>
+  <text x="600" y="580" text-anchor="middle" font-size="28" class="heading">Scientific discovery and decision support</text>
+  <text x="600" y="610" text-anchor="middle" font-size="21" class="detail">Hypotheses · predictions · experiments · decisions</text>
+</svg>
