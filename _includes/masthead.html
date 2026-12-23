@@ -2,7 +2,7 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
+      <nav id="site-nav" class="greedy-nav" aria-label="Main navigation">
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
             <a href="{{ base_path }}/">{{ site.title }}</a>
@@ -11,6 +11,8 @@
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
             {% else %}
+              {% assign target = site.pages | where: 'url', link.url | first %}
+              {% unless target %}{% continue %}{% endunless %}
               {% assign domain = base_path %}
             {% endif %}
             <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
@@ -21,8 +23,8 @@
             <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
           </li>
         </ul>
-        <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
-        <ul class="hidden-links hidden"></ul>
+        <button class="greedy-nav__toggle" type="button" aria-label="More navigation links" aria-controls="more-navigation" aria-expanded="false"><span class="navicon"></span></button>
+        <ul id="more-navigation" class="hidden-links hidden"></ul>
       </nav>
     </div>
   </div>
