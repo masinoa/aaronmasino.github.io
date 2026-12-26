@@ -9,9 +9,9 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Aaron Masino"
+title                    : "Aaron J. Masino"
 title_separator          : "-"
-name                     : &name "Aaron Masino, PhD"
+name                     : &name "Aaron J. Masino, PhD"
 description              : &description "The personal academic website of Aaron Masino, PhD."
 url                      : https://aaronmasino.com
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
